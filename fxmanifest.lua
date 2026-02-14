@@ -4,23 +4,32 @@ game 'gta5'
 
 description 'Handles the overall status system for Hunger, Thrist and others'
 
-version '1.1'
+version '1.2.0'
 legacyversion '1.11.2'
 
 lua54 'yes'
 
 shared_script '@es_extended/imports.lua'
 
+shared_scripts {
+	'config.lua'
+}
+
 server_scripts {
 	'@oxmysql/lib/MySQL.lua',
-	'config.lua',
 	'server/main.lua'
 }
 
 client_scripts {
-	'config.lua',
 	'client/classes/status.lua',
-	'client/main.lua'
+	'client/main.lua',
+	
+	-- Status definitions
+	'client/status/hunger.lua',
+	'client/status/thirst.lua',
+	'client/status/pee.lua',
+	'client/status/defecate.lua',
+	'client/status/stress.lua'
 }
 
 ui_page 'html/ui.html'
